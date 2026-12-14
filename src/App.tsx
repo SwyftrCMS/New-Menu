@@ -1,7 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ContactPageSection } from './components/ContactPageSection';
+import { FaqSection } from './components/FaqSection';
+import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
-import type { RouteId } from './data/navigation';
+import { ServicePageSections } from './components/ServicePageSections';
+import { SERVICE_ITEMS, type RouteId } from './data/navigation';
+import type { ServiceId } from './data/servicePages';
+
+const isServiceRoute = (route: RouteId): route is ServiceId =>
+  SERVICE_ITEMS.some((item) => item.id === route);
 
 export default function App() {
   const [activeRoute, setActiveRoute] = useState<RouteId>('home');
@@ -36,7 +44,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-slate-950 transition-colors duration-200 dark:bg-[#0B0F19] dark:text-slate-50">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:border focus:border-slate-300 focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900 dark:focus:border-slate-700 dark:focus:bg-slate-900 dark:focus:text-white"
@@ -53,13 +61,28 @@ export default function App() {
         onToggleServices={handleToggleServices}
       />
 
-      <main id="main-content">
-        <HeroSection
-          activeRoute={activeRoute}
-          isServicesOpen={isServicesOpen}
-          onOpenServices={() => handleToggleServices()}
+      <main id="main-content" className="flex-1">
+        {activeRoute !== 'contact' && (
+          <HeroSection
+            activeRoute={activeRoute}
+            isServicesOpen={isServicesOpen}
+            onOpenServices={() => handleToggleServices()}
+          />
+        )}
+        {isServiceRoute(activeRoute) && (
+          <ServicePageSections
+            serviceId={activeRoute}
+            onSelectRoute={setActiveRoute}
+          />
+        )}
+        {activeRoute === 'contact' && <ContactPageSection />}
+        <FaqSection
+          onSelectRoute={setActiveRoute}
+          surface="surface"
         />
       </main>
+
+      <Footer activeRoute={activeRoute} onSelectRoute={setActiveRoute} />
     </div>
   );
 }

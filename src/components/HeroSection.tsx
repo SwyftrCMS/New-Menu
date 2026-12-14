@@ -22,19 +22,23 @@ export function HeroSection({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-[var(--bg-canvas)] py-24 transition-colors duration-200 sm:py-32 lg:py-40"
     >
-      {/* Subtle uplifting SaaS ambient glow */}
+      {/* Subtle dot backdrop and matching dual radial glows from techstack-sydney-v2 */}
       <div
         aria-hidden="true"
-        className="hero-dot-grid pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_15%,#000_35%,transparent_100%)]"
+        className="hero-dot-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_35%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-indigo-500/12 via-sky-400/10 to-violet-500/12 blur-3xl dark:from-indigo-500/18 dark:via-sky-400/10 dark:to-violet-500/15"
+        className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#9333ea]/12 blur-3xl dark:bg-[#9333ea]/20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-4 right-1/4 h-80 w-80 rounded-full bg-[#3b82f6]/12 blur-3xl dark:bg-[#38bdf8]/15"
       />
 
-      <div className="relative mx-auto max-w-[920px] px-4 text-center sm:px-6">
+      <div className="relative mx-auto max-w-[960px] px-6 text-center sm:px-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeRoute}
@@ -44,29 +48,27 @@ export function HeroSection({
             transition={{ duration: 0.2, ease: EASE_OUT }}
             className="flex flex-col items-center"
           >
-            <p className="mb-4 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+            <p className="mb-5 text-sm font-medium tracking-wide text-[var(--accent-indigo-ink)]">
               {preview.eyebrow}
             </p>
 
             <h1
               id="hero-heading"
-              className="max-w-3xl text-[clamp(2.25rem,4.5vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-balance text-slate-950 dark:text-white"
+              className="max-w-3xl text-[clamp(2.35rem,4.6vw,3.85rem)] font-bold leading-[1.08] tracking-[-0.03em] text-balance text-[var(--ink-primary)]"
             >
               {preview.headlinePrefix}
-              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-sky-400">
-                {preview.headlineAccent}
-              </span>
+              <span className="hero-accent-text">{preview.headlineAccent}</span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+            <p className="mt-6 max-w-[58ch] text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-[1.125rem]">
               {preview.subtitle}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={() => setAuditRequested((prev) => !prev)}
-                className="group inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:hover:text-slate-950 cursor-pointer whitespace-nowrap shrink-0"
+                className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent-indigo)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-indigo-ink)] cursor-pointer whitespace-nowrap shrink-0"
               >
                 {auditRequested ? (
                   <>
@@ -88,7 +90,7 @@ export function HeroSection({
                 type="button"
                 data-services-toggle="true"
                 onClick={onOpenServices}
-                className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-800 dark:hover:text-white cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--accent-indigo)]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-indigo-ink)] cursor-pointer whitespace-nowrap shrink-0"
               >
                 {isServicesOpen ? 'Close Services' : 'Explore Services'}
               </button>
@@ -98,10 +100,10 @@ export function HeroSection({
               <motion.p
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-4 text-sm text-slate-600 dark:text-slate-400"
+                className="mt-5 text-sm text-[var(--ink-secondary)]"
               >
                 Thanks — your free audit request for{' '}
-                <span className="font-medium text-slate-900 dark:text-slate-100">
+                <span className="font-semibold text-[var(--ink-primary)]">
                   {preview.eyebrow}
                 </span>{' '}
                 is noted.
