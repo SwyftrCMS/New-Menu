@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ROUTE_PREVIEWS, type RouteId } from '../data/navigation';
 
 interface HeroSectionProps {
-  activeRoute: RouteId;
+  activeRoute: Exclude<RouteId, 'digital-business-101'>;
   onOpenServices: () => void;
   isServicesOpen: boolean;
 }
@@ -97,7 +97,7 @@ export function HeroSection({
                 animate={{ opacity: 1, y: 0 }}
                 className="mt-5 text-sm text-[var(--ink-secondary)]"
               >
-                Thanks — your request for{' '}
+                Thanks, your request for{' '}
                 <span className="font-semibold text-[var(--ink-primary)]">
                   {preview.eyebrow}
                 </span>{' '}

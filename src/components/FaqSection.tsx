@@ -30,7 +30,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'website-platforms',
     category: 'Websites & Leads',
     topic: 'Websites & SEO',
-    question: 'Custom-coded website, WordPress, or Shopify — which suits an Australian business best?',
+    question: 'Custom-coded website, WordPress, or Shopify: which suits an Australian business best?',
     answer:
       'It depends on how your team updates content and takes orders. Shopify is ideal for retail and local pickup or AusPost shipping workflows; WordPress works well when your staff publish regular articles or service pages; and custom-coded sites excel when page speed, Core Web Vitals, and clean conversion funnels matter most without ongoing plugin bloat.',
   },
@@ -40,7 +40,7 @@ const FAQ_ITEMS: FaqItem[] = [
     topic: 'Custom Software',
     question: 'When does a business outgrow spreadsheets and actually need a custom app?',
     answer:
-      'The usual tipping point is double-handling—when field teams, office staff, and clients are copying job notes across emails, PDFs, and spreadsheets, or paying steep per-seat fees for software you barely use. A lightweight client portal or internal operations app puts quoting, job tracking, and approvals in one system shaped around your exact workflow.',
+      'The usual tipping point is double-handling, when field teams, office staff, and clients are copying job notes across emails, PDFs, and spreadsheets, or paying steep per-seat fees for software you barely use. A lightweight client portal or internal operations app puts quoting, job tracking, and approvals in one system shaped around your exact workflow.',
   },
   {
     id: 'daily-automation',
@@ -72,7 +72,7 @@ const FAQ_ITEMS: FaqItem[] = [
     topic: 'Pricing & Ownership',
     question: 'How do fixed quotes, Australian performance, and ongoing ownership work?',
     answer:
-      'Every project starts with a 10-minute chat and moves into a clear written scope with a fixed quote—50% upfront to begin and 50% after testing and revisions before launch. You retain full ownership of your domains, code, and accounts, hosted on fast Sydney-region infrastructure, with optional Standard, Growth, or Priority support afterwards.',
+      'Every project starts with a 10-minute chat and moves into a clear written scope with a fixed quote (50% upfront to begin and 50% after testing and revisions before launch). You retain full ownership of your domains, code, and accounts, hosted on fast Sydney-region infrastructure, with optional Standard, Growth, or Priority support afterwards.',
   },
   {
     id: 'missed-calls-leakage',
@@ -80,13 +80,13 @@ const FAQ_ITEMS: FaqItem[] = [
     topic: 'Lead Capture',
     question: 'Why do we lose jobs when we miss phone calls during busy hours or on site?',
     answer:
-      'When someone searches locally and hits voicemail, most move straight to the next listing on Google within two minutes. Setting up an automated missed-call SMS that replies politely within seconds—with a link to book a callback or request a quote—keeps the enquiry warm until you are free.',
+      'When someone searches locally and hits voicemail, most move straight to the next listing on Google within two minutes. Setting up an automated missed-call SMS that replies politely within seconds, with a link to book a callback or request a quote, keeps the enquiry warm until you are free.',
   },
   {
     id: 'subscription-bloat',
     category: 'Tools & Ownership',
     topic: 'Software Costs',
-    question: 'We pay for five or six apps that barely talk to each other — how do we cut the bloat?',
+    question: 'We pay for five or six apps that barely talk to each other. How do we cut the bloat?',
     answer:
       'Small teams often stack separate tools for forms, bookings, quotes, email, and tracking, paying per-user fees on each. Auditing your stack usually reveals two or three overlapping subscriptions you can retire by connecting a core CRM and a simple custom portal or workflow.',
   },
@@ -94,7 +94,7 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'after-hours-admin',
     category: 'Automations & Admin',
     topic: 'Owner Time',
-    question: 'I spend my evenings writing quotes and chasing invoices — what can be taken off my plate?',
+    question: 'I spend my evenings writing quotes and chasing invoices. What can be taken off my plate?',
     answer:
       'Evening admin usually comes from unstructured enquiries and manual follow-ups. Smart intake forms capture job photos, suburb, and scope upfront; templated quotes go out in minutes; and Xero payment links plus gentle invoice reminders handle chasing automatically without awkward phone calls.',
   },
@@ -102,9 +102,9 @@ const FAQ_ITEMS: FaqItem[] = [
     id: 'non-technical-team',
     category: 'Automations & Admin',
     topic: 'Team Adoption',
-    question: 'My crew is not tech-savvy — what happens if we build something and nobody uses it?',
+    question: 'My crew is not tech-savvy. What happens if we build something and nobody uses it?',
     answer:
-      'Staff abandon tools that feel clunky or require ten steps on a phone in bright sunlight. We design internal tools around the way your team already works—big tap targets, minimal typing, clear checklists, and automatic syncing back to the office so using the tool is faster than texting or calling.',
+      'Staff abandon tools that feel clunky or require ten steps on a phone in bright sunlight. We design internal tools around the way your team already works: big tap targets, minimal typing, clear checklists, and automatic syncing back to the office so using the tool is faster than texting or calling.',
   },
   {
     id: 'ghosted-quotes',
@@ -112,13 +112,13 @@ const FAQ_ITEMS: FaqItem[] = [
     topic: 'Sales Follow-Up',
     question: 'Why do prospects go quiet after receiving a quote, and how do we improve conversion?',
     answer:
-      'Often customers are simply busy or comparing options, and one manual email gets buried. Sending a clean mobile-friendly quote alongside a polite automated 2-day and 5-day SMS or email check-in—with one-click acceptance—regularly recovers jobs that would otherwise drift away.',
+      'Often customers are simply busy or comparing options, and one manual email gets buried. Sending a clean mobile-friendly quote alongside a polite automated 2-day and 5-day SMS or email check-in, with one-click acceptance, regularly recovers jobs that would otherwise drift away.',
   },
   {
     id: 'missing-agency-access',
     category: 'Tools & Ownership',
     topic: 'Account Control',
-    question: 'Our previous web developer disappeared or holds our domain — can we regain control?',
+    question: 'Our previous web developer disappeared or holds our domain. Can we regain control?',
     answer:
       'Yes, it is a very common problem for businesses under 20 staff. Because Australian .com.au domains are registered against your ABN, we can guide you through auDA domain recovery, transfer DNS and email records cleanly into accounts under your own business name, and rebuild without losing your search history.',
   },
@@ -128,13 +128,13 @@ const FAQ_ITEMS: FaqItem[] = [
     topic: 'Mobile Experience',
     question: 'Our site looks fine on a desktop monitor, so why are mobile enquiries still low?',
     answer:
-      'Over 70% of local Australian service searches happen on mobile, often on patchy 4G connections. Heavy page-builder themes take several seconds to load, push phone numbers below the fold, and make enquiry forms frustrating to type—causing high bounce rates even when you pay for Google Ads.',
+      'Over 70% of local Australian service searches happen on mobile, often on patchy 4G connections. Heavy page-builder themes take several seconds to load, push phone numbers below the fold, and make enquiry forms frustrating to type, causing high bounce rates even when you pay for Google Ads.',
   },
   {
     id: 'client-onboarding-time',
     category: 'Automations & Admin',
     topic: 'Client Onboarding',
-    question: 'Every new client takes half an hour of emails, files, and setup — can that happen in one step?',
+    question: 'Every new client takes half an hour of emails, files, and setup. Can that happen in one step?',
     answer:
       'Yes. Once a client accepts a quote or pays a deposit, an automated onboarding flow can create their project folder, send a single welcome link to collect documents or IDs, schedule their kickoff call, and notify your team in Slack, Teams, or email.',
   },
@@ -144,13 +144,13 @@ const FAQ_ITEMS: FaqItem[] = [
     topic: 'Local Reputation',
     question: 'Customers are happy with our work, so why do competitors have far more Google reviews?',
     answer:
-      'Even delighted customers forget to leave a review once they get back to their day. Triggering a short, personal SMS with your direct Google review link right when a job finishes—when satisfaction is highest—turns everyday completed work into steady, authentic social proof.',
+      'Even delighted customers forget to leave a review once they get back to their day. Triggering a short, personal SMS with your direct Google review link right when a job finishes, when satisfaction is highest, turns everyday completed work into steady, authentic social proof.',
   },
   {
     id: 'zero-downtime-upgrades',
     category: 'Tools & Ownership',
     topic: 'Risk & Continuity',
-    question: 'We cannot afford broken email or downtime during business hours — how do upgrades stay safe?',
+    question: 'We cannot afford broken email or downtime during business hours. How do upgrades stay safe?',
     answer:
       'Website hosting and business email are separate DNS records, so upgrading your site never needs to touch your Microsoft 365 or Google Workspace inbox. We build and test everything on a private staging link first, verify email routing before launch, and switch DNS cleanly outside peak hours.',
   },
@@ -201,7 +201,7 @@ export function FaqSection({ onSelectRoute, surface = 'canvas' }: FaqSectionProp
               Real answers for growing Australian teams
             </h2>
             <p className="section-sub mt-5">
-              Plain-English guidance on the everyday technology bottlenecks facing Australian businesses with under 20 staff—from missed calls and quote follow-ups to software ownership.
+              Plain-English guidance on the everyday technology bottlenecks facing Australian businesses with under 20 staff, from missed calls and quote follow-ups to software ownership.
             </p>
             <button
               type="button"

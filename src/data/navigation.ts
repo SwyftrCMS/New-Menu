@@ -4,11 +4,12 @@ export type RouteId =
   | 'app-development'
   | 'business-automations'
   | 'digitalise-your-business'
+  | 'digital-business-101'
   | 'pricing'
   | 'contact';
 
 export interface ServiceMenuItem {
-  id: Exclude<RouteId, 'home' | 'pricing' | 'contact'>;
+  id: Exclude<RouteId, 'home' | 'pricing' | 'contact' | 'digital-business-101'>;
   title: string;
   href: string;
   description: string;
@@ -19,25 +20,25 @@ export const SERVICE_ITEMS: ServiceMenuItem[] = [
     id: 'website-development',
     title: 'Website Development',
     href: '#website-development',
-    description: 'Custom, WordPress, and Shopify sites built for speed and SEO.',
+    description: 'Clean, fast websites built so customers can find and contact you.',
   },
   {
     id: 'app-development',
     title: 'App Development',
     href: '#app-development',
-    description: 'Client portals, internal tools, and custom field service software.',
+    description: 'Simple internal tools and client portals built around your day.',
   },
   {
     id: 'business-automations',
     title: 'Business Automations',
     href: '#business-automations',
-    description: 'Lead follow-ups, missed call replies, and streamlined workflows.',
+    description: 'Missed-call texts, quote follow-ups, and automatic admin.',
   },
   {
     id: 'digitalise-your-business',
     title: 'Digitalise Your Business',
     href: '#digitalise-your-business',
-    description: 'Domains, Google Business Profile, payments, bookings, and CRM.',
+    description: 'Domains, business email, Google Maps, bookings, and payments.',
   },
 ];
 
@@ -49,7 +50,10 @@ export interface RoutePreview {
   ctaLabel: string;
 }
 
-export const ROUTE_PREVIEWS: Record<RouteId, RoutePreview> = {
+export const ROUTE_PREVIEWS: Record<
+  Exclude<RouteId, 'digital-business-101'>,
+  RoutePreview
+> = {
   home: {
     eyebrow: 'Sydney Software & Automation Studio',
     headlinePrefix: 'Bespoke Software Solutions and Automations For ',
@@ -60,34 +64,34 @@ export const ROUTE_PREVIEWS: Record<RouteId, RoutePreview> = {
   },
   'website-development': {
     eyebrow: 'Website Development',
-    headlinePrefix: 'Fast, Responsive Websites Built For ',
-    headlineAccent: 'Real Conversions',
+    headlinePrefix: 'A Website That Actually ',
+    headlineAccent: 'Brings In Work',
     subtitle:
-      'Websites built around your business, from custom coded sites to WordPress and Shopify with strong SEO foundations.',
-    ctaLabel: 'Request Website Quote',
+      'Fast, straightforward websites built so local customers can find you, trust you, and pick up the phone without hassle.',
+    ctaLabel: 'Talk About Your Site',
   },
   'app-development': {
     eyebrow: 'App Development',
-    headlinePrefix: 'Custom Business Applications & ',
-    headlineAccent: 'Client Portals',
+    headlinePrefix: 'Simple Software Built Around ',
+    headlineAccent: 'How You Work',
     subtitle:
-      'Tailored software that solves real operational bottlenecks, from internal tools to field service systems.',
-    ctaLabel: 'Discuss Your App',
+      'Stop fighting messy spreadsheets or paying for bloated apps your staff barely use. Keep jobs, notes, and clients in one place.',
+    ctaLabel: 'Talk About Your System',
   },
   'business-automations': {
     eyebrow: 'Business Automations',
-    headlinePrefix: 'Streamlined Workflows That Run ',
-    headlineAccent: 'Around the Clock',
+    headlinePrefix: 'Stop Doing The Same ',
+    headlineAccent: 'Admin Twice',
     subtitle:
-      'Automations shaped around how your team works, from missed call replies and review requests to lead follow-ups.',
-    ctaLabel: 'Map Your Workflow',
+      'Missed-call text-backs, quote check-ins, and review requests that run quietly in the background while you focus on the job.',
+    ctaLabel: 'Sort Your Workflows',
   },
   'digitalise-your-business': {
     eyebrow: 'Digitalise Your Business',
-    headlinePrefix: 'Essential Online Infrastructure & ',
-    headlineAccent: 'Digital Setup',
+    headlinePrefix: 'Your Business Set Up ',
+    headlineAccent: 'Properly Online',
     subtitle:
-      'Everything your business needs online, including Google Business Profile, domains, email, payments, bookings, and CRM.',
+      'Your .com.au domain, email, Google Maps listing, online bookings, and card payments, all wired up and owned by you.',
     ctaLabel: 'Get Set Up Online',
   },
   pricing: {
@@ -95,7 +99,7 @@ export const ROUTE_PREVIEWS: Record<RouteId, RoutePreview> = {
     headlinePrefix: 'Tailored Solutions Scoped Around ',
     headlineAccent: 'Your Business',
     subtitle:
-      'Every bespoke build is priced after a meet and greet and discovery session—alongside transparent care plans and pre-packaged starting options.',
+      'Every bespoke build is priced after a meet and greet and discovery session, alongside transparent care plans and pre-packaged starting options.',
     ctaLabel: 'Book a Meet & Greet',
   },
   contact: {

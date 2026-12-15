@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ContactPageSection } from './components/ContactPageSection';
+import { DigitalBusinessGuide } from './components/DigitalBusinessGuide';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -66,7 +67,7 @@ export default function App() {
       />
 
       <main id="main-content" className="flex-1">
-        {activeRoute !== 'contact' && (
+        {activeRoute !== 'contact' && activeRoute !== 'digital-business-101' && (
           <HeroSection
             activeRoute={activeRoute}
             isServicesOpen={isServicesOpen}
@@ -83,10 +84,15 @@ export default function App() {
           <PricingPageSection onSelectRoute={setActiveRoute} />
         )}
         {activeRoute === 'contact' && <ContactPageSection />}
-        <FaqSection
-          onSelectRoute={setActiveRoute}
-          surface={faqSurface}
-        />
+        {activeRoute === 'digital-business-101' && (
+          <DigitalBusinessGuide onSelectRoute={setActiveRoute} />
+        )}
+        {activeRoute !== 'digital-business-101' && (
+          <FaqSection
+            onSelectRoute={setActiveRoute}
+            surface={faqSurface}
+          />
+        )}
       </main>
 
       <Footer activeRoute={activeRoute} onSelectRoute={setActiveRoute} />

@@ -20,9 +20,9 @@ export function Footer({ activeRoute, onSelectRoute }: FooterProps) {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-mock)] transition-colors duration-200">
       <div className="mx-auto max-w-[1240px] px-6 py-16 sm:px-8 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1.15fr_0.8fr_0.95fr_1.35fr] lg:gap-8">
           {/* Brand & Regional Summary */}
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-1">
             <a
               href="#home"
               onClick={(e) => {
@@ -69,7 +69,7 @@ export function Footer({ activeRoute, onSelectRoute }: FooterProps) {
           </div>
 
           {/* Services Column */}
-          <div className="lg:col-span-3">
+          <div>
             <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-primary)]">
               Services
             </h2>
@@ -96,7 +96,7 @@ export function Footer({ activeRoute, onSelectRoute }: FooterProps) {
           </div>
 
           {/* Company Pages Column */}
-          <div className="lg:col-span-2">
+          <div>
             <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-primary)]">
               Company
             </h2>
@@ -128,8 +128,30 @@ export function Footer({ activeRoute, onSelectRoute }: FooterProps) {
             </ul>
           </div>
 
+          {/* Guides Column */}
+          <div>
+            <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-primary)]">
+              Guides
+            </h2>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleNavigate('digital-business-101')}
+                  className={`text-sm transition-colors duration-150 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-indigo-ink)] cursor-pointer text-left ${
+                    activeRoute === 'digital-business-101'
+                      ? 'font-semibold text-[var(--menu-selected-ink)]'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  Digital business 101
+                </button>
+              </li>
+            </ul>
+          </div>
+
           {/* Get Started Column */}
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="sm:col-span-2 lg:col-span-1">
             <h2 className="text-xs font-semibold tracking-wide text-[var(--ink-primary)]">
               Get Started
             </h2>

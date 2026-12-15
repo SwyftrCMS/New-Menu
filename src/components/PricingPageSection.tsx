@@ -60,7 +60,7 @@ const DISCOVERY_STEPS = [
   {
     title: 'Scope-based pricing',
     description:
-      'You receive pricing aligned directly to defined scope—with sensible buffers that account for scope creep upfront.',
+      'You receive pricing aligned directly to defined scope, with sensible buffers that account for scope creep upfront.',
     icon: FileText,
     iconBox:
       'border-amber-200/80 bg-[#fefce8] text-[#ca8a04] dark:border-amber-400/25 dark:bg-amber-400/15 dark:text-amber-300',
@@ -113,16 +113,16 @@ const CARE_PLANS: CarePlan[] = [
 const SERVICE_PACKAGES: ServicePackage[] = [
   {
     id: 'pkg-websites',
-    name: 'Websites',
-    price: '$250 – $600',
+    name: 'Coded Website',
+    price: '$499',
     priceNote: 'AUD · Predefined scope',
     summary:
-      'A clean, responsive landing page, lead funnel, or up to 4-page website designed to turn local searches into enquiries.',
+      'A clean, custom-coded landing page, lead funnel, or up to 4-page website designed to turn local searches into enquiries.',
     icon: Globe,
     iconStyle:
       'border-sky-200/80 bg-[#ebf7ff] text-[#0284c7] dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-[#bae6fd]',
     inclusions: [
-      'Landing page, conversion funnel, or up to 4-page site',
+      'Custom-coded landing page, conversion funnel, or up to 4-page site',
       'Mobile-first responsive layout and fast loading structure',
       'Foundational on-page SEO metadata and clean URLs',
       'Enquiry form and call/booking action wiring',
@@ -201,7 +201,7 @@ export function PricingPageSection({ onSelectRoute }: PricingPageSectionProps) {
                 Tailored solutions scoped around real requirements
               </h2>
               <p className="section-sub mt-5 max-w-[55ch]">
-                Our focus is tailored solutions. Following a basic meet and greet and a subsequent discovery meeting, we price the work according to scope and account for scope creep. As such, we do not provide fixed pricing for bespoke outcomes—we do, however, offer the clear care plans and pre-packaged services below.
+                Our focus is tailored solutions. Following a basic meet and greet and a subsequent discovery meeting, we price the work according to scope and account for scope creep. As such, we do not provide fixed pricing for bespoke outcomes. We do, however, offer the clear care plans and pre-packaged services below.
               </p>
 
               <button
@@ -259,7 +259,7 @@ export function PricingPageSection({ onSelectRoute }: PricingPageSectionProps) {
               Ongoing maintenance, monitoring, and support
             </h2>
             <p className="section-sub mt-4 max-w-[55ch]">
-              Keep your website, automations, and applications updated, backed up, and reliable after launch—with predictable monthly care.
+              Keep your website, automations, and applications updated, backed up, and reliable after launch with predictable monthly care.
             </p>
           </div>
 

@@ -122,13 +122,13 @@ export function ContactPageSection() {
             <span className="hero-accent-text">10-Minute Chat</span>
           </h1>
           <p className="hero-subline mx-auto mt-6 max-w-[40rem]">
-            Call, text, or send through a quick summary of what you are looking to build or streamline. No pressure or obligation—just clear advice on scope, options, and timing.
+            Call, text, or send through a quick summary of what you are looking to build or streamline. No pressure or obligation, just clear advice on scope, options, and timing.
           </p>
         </div>
 
         {/* Side-by-side Containers (Contact details first, Form second on mobile) */}
         <div className="mt-14 grid grid-cols-1 items-stretch gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          {/* Contact Details Container — First on mobile, Left column on desktop */}
+          {/* Contact Details Container: First on mobile, Left column on desktop */}
           <div className="order-1 lg:col-span-5">
             <div className="flex h-full flex-col justify-between rounded-[1.25rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-9">
               <div>
@@ -228,7 +228,7 @@ export function ContactPageSection() {
             </div>
           </div>
 
-          {/* Enquiry Form Container — Second on mobile, Right column on desktop */}
+          {/* Enquiry Form Container: Second on mobile, Right column on desktop */}
           <div className="order-2 lg:col-span-7">
             <div className="h-full rounded-[1.25rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-10">
               {submittedData ? (
@@ -242,7 +242,7 @@ export function ContactPageSection() {
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </span>
                   <h2 className="card-h3 mt-6 text-2xl">
-                    Thanks, {submittedData.name} — enquiry received
+                    Thanks, {submittedData.name}: enquiry received
                   </h2>
                   <p className="mt-3 max-w-[56ch] text-[15.5px] leading-[1.7] text-[var(--ink-secondary)]">
                     We have noted your enquiry regarding{' '}
@@ -451,7 +451,7 @@ export function ContactPageSection() {
                       />
                     </button>
                     <p className="text-xs text-[var(--ink-secondary)]">
-                      No spam — used only to respond to your enquiry.
+                      No spam; used only to respond to your enquiry.
                     </p>
                   </div>
                 </form>
