@@ -1,11 +1,10 @@
 import type { ServiceMenuItem } from './navigation';
 
 export type ServiceId = ServiceMenuItem['id'];
-export type AccentTone = 'blue' | 'orange' | 'yellow';
+export type ServiceTint = 'sky' | 'amber' | 'orange' | 'indigo';
 
 export interface WhyItMattersPoint {
   id: string;
-  tone: AccentTone;
   title: string;
   detail: string;
 }
@@ -13,6 +12,7 @@ export interface WhyItMattersPoint {
 export interface ServicePageContent {
   id: ServiceId;
   title: string;
+  secondaryTint: ServiceTint;
   whatItMeans: {
     eyebrow: string;
     heading: string;
@@ -35,82 +35,78 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
   'website-development': {
     id: 'website-development',
     title: 'Website Development',
+    secondaryTint: 'sky',
     whatItMeans: {
       eyebrow: 'What This Actually Means',
       heading: 'A fast, clear site that helps people hire you',
       summary:
-        'A website is not a brochure to tick a box. It is where a local customer checks if you look legit, sees what you do, and calls or asks for a quote.',
+        'A website is not a digital brochure to tick a box. It is where a local customer checks if you look reliable, sees what suburbs and jobs you cover, and calls or requests a quote on the spot.',
       whyPoints: [
         {
           id: 'mobile-first',
-          tone: 'blue',
           title: 'Most locals look you up on their phone',
           detail:
-            'If your site takes 5 seconds to load or buries your phone number, people hit back and ring the next business.',
+            'If your site takes five seconds to load on 4G or hides your phone number, people hit back and ring the next business on Google.',
         },
         {
           id: 'easy-updates',
-          tone: 'orange',
-          title: 'Simple edits should not break the layout',
+          title: 'Simple edits should never break the page',
           detail:
-            'You should be able to swap a photo, adjust a price, or update hours without paying an agency every time.',
+            'You should be able to swap a photo, adjust a service price, or update your hours without waiting two weeks and paying an agency fee.',
         },
         {
           id: 'real-enquiries',
-          tone: 'yellow',
           title: 'Enquiries must actually reach your inbox',
           detail:
-            'Clean forms, working email routing, and clear suburb/service info mean fewer wasted calls and fewer missed leads.',
+            'Clean quote forms, clear suburb details, and proper email routing mean fewer tyre-kickers and zero lost leads.',
         },
       ],
       ownerImage: '/src/assets/images/aus_owner_website_1797264538109.jpg',
       ownerImageAlt:
-        'Australian business owner in a sunlit studio reviewing a website on a laptop',
+        'Australian trades business owner in a sunlit studio reviewing a website on a laptop',
       ownerContext: 'Trades, clinics & local service businesses',
     },
     howWeWork: {
       eyebrow: 'Straight-Talking Delivery',
       heading: 'Clear-cut websites without the agency spin',
       stance:
-        'We believe every business should have a functional website, good systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
+        'We believe every business should have a functional website, solid systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
       deliverables: [
-        'Custom-coded, WordPress, or Shopify. We pick whichever fits your budget and how you edit content.',
-        'Built on a private test link so your live site and business email stay untouched while we work.',
-        'Full ownership handed over at launch: your domain, your hosting, and your logins.',
+        'Custom-coded, WordPress, or Shopify: we recommend whichever genuinely fits your budget and how your team updates content.',
+        'Built on a private test link so your live website and business email never go down while we work.',
+        'Full ownership handed over at launch: your domain, your hosting, and your logins stay in your name.',
       ],
-      ctaLabel: 'Chat about your website',
+      ctaLabel: 'Book a free 10-minute site review',
     },
   },
 
   'app-development': {
     id: 'app-development',
     title: 'App Development',
+    secondaryTint: 'amber',
     whatItMeans: {
       eyebrow: 'What This Actually Means',
-      heading: 'One clean tool instead of messy spreadsheets',
+      heading: 'One clean tool instead of scattered spreadsheets',
       summary:
-        'When your team outgrows spreadsheets and sticky notes, and off-the-shelf software is overpriced and clunky, we build a simple web app shaped around your actual workday.',
+        'When your team outgrows spreadsheets and text messages, and off-the-shelf software forces clunky workarounds, a focused web app keeps your office staff, field crew, and clients aligned without steep learning curves.',
       whyPoints: [
         {
           id: 'stop-double-entry',
-          tone: 'blue',
           title: 'Stop typing the same job details three times',
           detail:
-            'Keep job notes, photos, checklists, and client updates in one place so office staff and field crews see the same thing.',
+            'Keep site photos, checklists, and job status in one place so the office and the ute always see the same information.',
         },
         {
           id: 'cut-seat-fees',
-          tone: 'orange',
-          title: 'Quit paying per-user fees for features you ignore',
+          title: 'Quit paying per-user bills for features you ignore',
           detail:
-            'You only pay to build what your staff actually use, with no bloated menus or surprise monthly price hikes per seat.',
+            'Pay once to build the exact screens your staff use every week, with no surprise monthly price hikes as your team grows.',
         },
         {
           id: 'fewer-status-calls',
-          tone: 'yellow',
-          title: 'Give clients one place to check progress',
+          title: 'Cut the daily status-update phone calls',
           detail:
-            'A simple client portal lets customers upload files, approve quotes, and check status without ringing your desk all day.',
+            'Give clients one tidy portal to approve quotes, sign variations, and upload files without ringing your desk all afternoon.',
         },
       ],
       ownerImage: '/src/assets/images/aus_team_app_1797264538036.jpg',
@@ -120,97 +116,93 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
     },
     howWeWork: {
       eyebrow: 'Straight-Talking Delivery',
-      heading: 'Practical tools your team will actually open',
+      heading: 'Practical tools your crew will actually use',
       stance:
-        'We believe every business should have a functional website, good systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
+        'We believe every business should have a functional website, solid systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
       deliverables: [
-        'If an existing $30/month tool already solves your problem, we will tell you straight up in our first call.',
-        'Built on proven templates with clear screens so non-technical staff can use it on a phone in bright sunlight.',
-        'Wired directly into the accounting or job tools you already rely on, with no forced migration.',
+        'Honest advice first: if a $30/month existing tool already solves your problem, we will tell you straight up in our first chat.',
+        'Built on proven templates with big tap targets and clear screens so non-technical staff can use it on a phone in bright sunlight.',
+        'Wired cleanly into the accounting or job tools you already trust, like Xero, with zero forced migration.',
       ],
-      ctaLabel: 'Chat about your workflow',
+      ctaLabel: 'Map out your workflow in 10 minutes',
     },
   },
 
   'business-automations': {
     id: 'business-automations',
     title: 'Business Automations',
+    secondaryTint: 'orange',
     whatItMeans: {
       eyebrow: 'What This Actually Means',
       heading: 'Cut the repetitive admin stealing your evenings',
       summary:
-        'Automation simply means your tools pass information to each other automatically, so missed calls get an SMS reply, sent quotes get followed up, and you stop catching up at 9 PM.',
+        'Automation simply means your everyday tools pass information to each other automatically. Enquiries get acknowledged in seconds, sent quotes get nudged politely, and you stop catching up on paperwork at 9 PM.',
       whyPoints: [
         {
           id: 'missed-call-text',
-          tone: 'orange',
-          title: 'Missed calls should not mean lost jobs',
+          title: 'Missed calls do not have to mean lost work',
           detail:
-            'When you are on site or with a client, an instant polite SMS replies within seconds so the caller does not ring a competitor.',
+            'When you are on site or with a patient, an automatic polite SMS replies within seconds so the caller stays warm instead of ringing a competitor.',
         },
         {
           id: 'quote-followups',
-          tone: 'blue',
-          title: 'Quotes go cold when nobody has time to chase',
+          title: 'Quotes stop going cold when weeks get busy',
           detail:
-            'Simple automated 2-day check-ins nudge prospects politely without you having to remember or write manual emails.',
+            'Gentle 2-day and 5-day check-ins follow up sent quotes automatically without you writing awkward manual emails.',
         },
         {
           id: 'google-reviews',
-          tone: 'yellow',
-          title: 'Ask for Google reviews while the job is fresh',
+          title: 'Collect Google reviews while the job is fresh',
           detail:
-            'When an invoice is paid or a job wraps up, your direct Google review link goes out automatically.',
+            'Trigger a short message with your direct review link right when a job wraps up, turning happy customers into steady local proof.',
         },
       ],
       ownerImage: '/src/assets/images/service_digital_setup_1797260811593.jpg',
       ownerImageAlt:
-        'Australian small business owner smiling behind a shop counter with monitor and payment terminal',
+        'Australian small business owner smiling behind a tidy shop counter with monitor and payment terminal',
       ownerContext: 'Busy owners & small teams under 20 staff',
     },
     howWeWork: {
       eyebrow: 'Straight-Talking Delivery',
-      heading: 'Quiet background systems that do not break silently',
+      heading: 'Quiet systems that never break silently',
       stance:
-        'We believe every business should have a functional website, good systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
+        'We believe every business should have a functional website, solid systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
       deliverables: [
-        'Connected cleanly across your forms, phone, calendar, CRM, and Xero or job software.',
-        'Written in plain, natural wording so every automated SMS or email sounds like a real person from your team.',
-        'Built with error alerts so you know right away if an external app password or token ever expires.',
+        'Connected around the tools you already rely on: your web forms, phone number, calendar, CRM, and accounting software.',
+        'Written in natural, down-to-earth wording so every automated text or email sounds like it came straight from you.',
+        'Built with simple error alerts so if a connected app password ever expires, you know immediately instead of missing leads.',
       ],
-      ctaLabel: 'Chat about automations',
+      ctaLabel: 'Request a free systems audit',
     },
   },
 
   'digitalise-your-business': {
     id: 'digitalise-your-business',
     title: 'Digitalise Your Business',
+    secondaryTint: 'indigo',
     whatItMeans: {
       eyebrow: 'What This Actually Means',
       heading: 'Get the everyday basics sorted under your own name',
       summary:
-        'Before spending money on ads or fancy software, your fundamentals need to work: your .com.au domain, proper business email, Google Maps listing, online bookings, and card payments.',
+        'Before spending money on ads or custom software, your core foundations need to work together: a domain registered to your ABN, business email that stays out of spam, an accurate Google Maps listing, and simple ways for clients to book and pay.',
       whyPoints: [
         {
           id: 'email-out-of-spam',
-          tone: 'blue',
-          title: 'Stop your quotes landing in customer spam',
+          title: 'Stop quotes and invoices landing in spam',
           detail:
-            'We set up proper DNS records (SPF, DKIM, DMARC) so emails from your workspace and invoicing app actually arrive.',
+            'Proper domain authentication for Google Workspace or Microsoft 365 ensures customers actually see the quotes you send.',
         },
         {
           id: 'bookings-and-deposits',
-          tone: 'orange',
           title: 'End the back-and-forth texts to lock in a time',
           detail:
-            'Let customers pick an available slot and pay a deposit online in two taps instead of ten text messages.',
+            'Let customers pick an open time slot and pay a deposit by card without ten rounds of phone tag.',
         },
         {
           id: 'own-your-accounts',
-          tone: 'yellow',
-          title: 'Hold all your own domains and logins',
+          title: 'Hold every domain and login under your own ABN',
           detail:
-            'No more tracking down an old web person just to renew your domain. Everything sits cleanly under your ABN.',
+            'No more chasing down an old web developer just to renew your domain or update your opening hours.',
         },
       ],
       ownerImage: '/src/assets/images/aus_owner_digital_1797264536627.jpg',
@@ -222,13 +214,13 @@ export const SERVICE_PAGES: Record<ServiceId, ServicePageContent> = {
       eyebrow: 'Straight-Talking Delivery',
       heading: 'Everything wired together, documented, and yours',
       stance:
-        'We believe every business should have a functional website, good systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
+        'We believe every business should have a functional website, solid systems, and automations that speed up their workday. We deliver clear-cut, no-nonsense solutions. We just happen to be in this line of business.',
       deliverables: [
-        'Full cleanup of your .com.au domain, Microsoft 365 or Google Workspace email, and Google Business Profile.',
-        'Online booking calendar, card payments, and a simple central customer list connected without lock-in.',
-        'Clear handover sheet with every login and a walkthrough so your team knows how to use it day one.',
+        'Complete setup or cleanup of your .com.au domain, Google Workspace or Microsoft 365 email, and verified Google Business Profile.',
+        'Integrated online booking and upfront card payment setup handled end to end so appointments, deposits, and customer records stay synced.',
+        'A plain-English handover sheet with every login and a walkthrough so your team feels confident from day one.',
       ],
-      ctaLabel: 'Get your basics sorted',
+      ctaLabel: 'Get your digital setup sorted',
     },
   },
 };

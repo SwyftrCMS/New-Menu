@@ -64,35 +64,35 @@ export const ROUTE_PREVIEWS: Record<
   },
   'website-development': {
     eyebrow: 'Website Development',
-    headlinePrefix: 'A Website That Actually ',
-    headlineAccent: 'Brings In Work',
+    headlinePrefix: 'A website that actually ',
+    headlineAccent: 'brings in work',
     subtitle:
       'Fast, straightforward websites built so local customers can find you, trust you, and pick up the phone without hassle.',
-    ctaLabel: 'Talk About Your Site',
+    ctaLabel: 'Talk about your site',
   },
   'app-development': {
     eyebrow: 'App Development',
-    headlinePrefix: 'Simple Software Built Around ',
-    headlineAccent: 'How You Work',
+    headlinePrefix: 'Simple software built around ',
+    headlineAccent: 'how you work',
     subtitle:
-      'Stop fighting messy spreadsheets or paying for bloated apps your staff barely use. Keep jobs, notes, and clients in one place.',
-    ctaLabel: 'Talk About Your System',
+      'Stop fighting messy spreadsheets or paying per-seat fees for bloated apps your staff barely open. Keep jobs, notes, and clients in one calm place.',
+    ctaLabel: 'Talk about your system',
   },
   'business-automations': {
     eyebrow: 'Business Automations',
-    headlinePrefix: 'Stop Doing The Same ',
-    headlineAccent: 'Admin Twice',
+    headlinePrefix: 'Stop doing the same ',
+    headlineAccent: 'admin twice',
     subtitle:
-      'Missed-call text-backs, quote check-ins, and review requests that run quietly in the background while you focus on the job.',
-    ctaLabel: 'Sort Your Workflows',
+      'Missed-call text-backs, polite quote follow-ups, and review requests that run quietly in the background while you focus on the job.',
+    ctaLabel: 'Sort your workflows',
   },
   'digitalise-your-business': {
     eyebrow: 'Digitalise Your Business',
-    headlinePrefix: 'Your Business Set Up ',
-    headlineAccent: 'Properly Online',
+    headlinePrefix: 'Your business set up ',
+    headlineAccent: 'properly online',
     subtitle:
-      'Your .com.au domain, email, Google Maps listing, online bookings, and card payments, all wired up and owned by you.',
-    ctaLabel: 'Get Set Up Online',
+      'Your .com.au domain, business email, Google Maps listing, online bookings, and card payments, all wired up cleanly under your own name.',
+    ctaLabel: 'Get set up online',
   },
   pricing: {
     eyebrow: 'Pricing & Pre-Packaged Services',

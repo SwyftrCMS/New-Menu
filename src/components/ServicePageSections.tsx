@@ -18,8 +18,8 @@ import { motion } from 'motion/react';
 import { SERVICE_ITEMS, type RouteId } from '../data/navigation';
 import {
   SERVICE_PAGES,
-  type AccentTone,
   type ServiceId,
+  type ServiceTint,
 } from '../data/servicePages';
 import { ServiceGraphic } from './ServiceGraphic';
 
@@ -30,12 +30,14 @@ interface ServicePageSectionsProps {
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
-const TONE_ICON_BOX: Record<AccentTone, string> = {
-  blue: 'border-sky-200/80 bg-[#ebf7ff] text-[#0284c7] dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-[#bae6fd]',
+const SERVICE_TINT_BOX: Record<ServiceTint, string> = {
+  sky: 'border-sky-200/80 bg-[#ebf7ff] text-[#0284c7] dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-[#bae6fd]',
+  amber:
+    'border-amber-200/80 bg-[#fefce8] text-[#ca8a04] dark:border-amber-400/25 dark:bg-amber-400/15 dark:text-amber-300',
   orange:
     'border-orange-200/80 bg-[#fff7ed] text-[#ea580c] dark:border-orange-400/25 dark:bg-orange-500/15 dark:text-[#fdba74]',
-  yellow:
-    'border-amber-200/80 bg-[#fefce8] text-[#ca8a04] dark:border-amber-400/25 dark:bg-amber-400/15 dark:text-amber-300',
+  indigo:
+    'border-[var(--accent-indigo)]/25 bg-[var(--menu-hover-bg)] text-[var(--accent-indigo-ink)]',
 };
 
 const POINT_ICONS: Record<string, typeof Globe> = {
@@ -59,6 +61,7 @@ export function ServicePageSections({
 }: ServicePageSectionsProps) {
   const content = SERVICE_PAGES[serviceId];
   const [imgBroken, setImgBroken] = useState<Record<string, boolean>>({});
+  const iconBoxClass = SERVICE_TINT_BOX[content.secondaryTint];
 
   const navigateTo = (route: RouteId) => {
     onSelectRoute(route);
@@ -145,7 +148,7 @@ export function ServicePageSections({
                   return (
                     <div key={point.id} className="flex items-start gap-4">
                       <span
-                        className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${TONE_ICON_BOX[point.tone]}`}
+                        className={`mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${iconBoxClass}`}
                       >
                         <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
                       </span>
