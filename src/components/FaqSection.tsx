@@ -196,16 +196,11 @@ export function FaqSection({ onSelectRoute, surface = 'canvas' }: FaqSectionProp
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           {/* Left Column: Spacious Sticky Intro */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-            <p className="text-sm font-medium tracking-wide text-[var(--accent-indigo-ink)]">
-              Practical Guide &amp; FAQ
-            </p>
-            <h2
-              id="faq-heading"
-              className="mt-3 text-[clamp(1.75rem,3vw,2.35rem)] font-bold leading-[1.15] tracking-[-0.025em] text-[var(--ink-primary)]"
-            >
+            <p className="section-eyebrow">Practical Guide &amp; FAQ</p>
+            <h2 id="faq-heading" className="section-h2 mt-3">
               Real answers for growing Australian teams
             </h2>
-            <p className="mt-5 text-[15.5px] leading-[1.7] text-[var(--ink-secondary)]">
+            <p className="section-sub mt-5">
               Plain-English guidance on the everyday technology bottlenecks facing Australian businesses with under 20 staff—from missed calls and quote follow-ups to software ownership.
             </p>
             <button

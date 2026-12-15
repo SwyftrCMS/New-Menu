@@ -232,7 +232,7 @@ export function Footer({ activeRoute, onSelectRoute }: FooterProps) {
               <button
                 type="button"
                 onClick={() => setLegalDoc(null)}
-                className="rounded-lg bg-[var(--accent-indigo)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 cursor-pointer"
+                className="btn-primary !min-h-[40px] !px-4 !py-2 !text-xs"
               >
                 Close
               </button>

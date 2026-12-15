@@ -100,34 +100,28 @@ export function ContactPageSection() {
       aria-labelledby="contact-page-heading"
       className="relative overflow-hidden bg-[var(--bg-canvas)] py-20 transition-colors duration-200 sm:py-28 lg:py-32"
     >
-      {/* Subtle studio backdrop */}
       <div
         aria-hidden="true"
-        className="hero-dot-grid pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-55 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_15%,#000_35%,transparent_100%)]"
+        className="hero-dot-grid pointer-events-none absolute inset-x-0 top-0 h-[420px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_15%,#000_35%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#9333ea]/10 blur-3xl dark:bg-[#9333ea]/18"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-1/4 h-72 w-72 rounded-full bg-[#3b82f6]/10 blur-3xl dark:bg-[#38bdf8]/12"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 52% 86% at 0% 48%, var(--hero-glow-left), transparent 100%), radial-gradient(ellipse 52% 86% at 100% 48%, var(--hero-glow-right), transparent 100%)',
+        }}
       />
 
       <div className="relative mx-auto max-w-[1240px] px-6 sm:px-8">
         {/* Top-Centred Eyebrow, Title & Body */}
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-medium tracking-wide text-[var(--accent-indigo-ink)]">
-            Sydney &amp; Australia-Wide
-          </p>
-          <h1
-            id="contact-page-heading"
-            className="mt-4 text-[clamp(2.15rem,4vw,3.35rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--ink-primary)]"
-          >
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="section-eyebrow">Sydney &amp; Australia-Wide</p>
+          <h1 id="contact-page-heading" className="hero-h1 mt-4">
             Start With a Focused{' '}
             <span className="hero-accent-text">10-Minute Chat</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-[54ch] text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-[1.0625rem]">
+          <p className="hero-subline mx-auto mt-6 max-w-[40rem]">
             Call, text, or send through a quick summary of what you are looking to build or streamline. No pressure or obligation—just clear advice on scope, options, and timing.
           </p>
         </div>
@@ -136,11 +130,9 @@ export function ContactPageSection() {
         <div className="mt-14 grid grid-cols-1 items-stretch gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-10">
           {/* Contact Details Container — First on mobile, Left column on desktop */}
           <div className="order-1 lg:col-span-5">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-9">
+            <div className="flex h-full flex-col justify-between rounded-[1.25rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-9">
               <div>
-                <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
-                  Direct contact details
-                </h2>
+                <h2 className="card-h3">Direct contact details</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                   Speak directly with our Sydney team by phone, SMS, or email.
                 </p>
@@ -157,7 +149,7 @@ export function ContactPageSection() {
                       </p>
                       <a
                         href="tel:+61280004120"
-                        className="mt-1 block text-lg font-semibold tracking-tight tabular-nums text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-indigo-ink)]"
+                        className="mt-1 block text-lg font-semibold tracking-tight tabular-nums text-[var(--ink-primary)] transition-colors hover:text-[var(--menu-selected-ink)]"
                       >
                         (02) 8000 4120
                       </a>
@@ -178,7 +170,7 @@ export function ContactPageSection() {
                       </p>
                       <a
                         href="tel:+61412345678"
-                        className="mt-1 block text-lg font-semibold tracking-tight tabular-nums text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-indigo-ink)]"
+                        className="mt-1 block text-lg font-semibold tracking-tight tabular-nums text-[var(--ink-primary)] transition-colors hover:text-[var(--menu-selected-ink)]"
                       >
                         0412 345 678
                       </a>
@@ -199,7 +191,7 @@ export function ContactPageSection() {
                       </p>
                       <a
                         href="mailto:hello@techstacksydney.com.au"
-                        className="mt-1 block truncate text-[15px] font-semibold tracking-tight text-[var(--ink-primary)] transition-colors hover:text-[var(--accent-indigo-ink)]"
+                        className="mt-1 block truncate text-[15px] font-semibold tracking-tight text-[var(--ink-primary)] transition-colors hover:text-[var(--menu-selected-ink)]"
                       >
                         hello@techstacksydney.com.au
                       </a>
@@ -238,7 +230,7 @@ export function ContactPageSection() {
 
           {/* Enquiry Form Container — Second on mobile, Right column on desktop */}
           <div className="order-2 lg:col-span-7">
-            <div className="h-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-10">
+            <div className="h-full rounded-[1.25rem] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-7 sm:p-10">
               {submittedData ? (
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
@@ -249,7 +241,7 @@ export function ContactPageSection() {
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--accent-indigo-ink)]">
                     <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                   </span>
-                  <h2 className="mt-6 text-2xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+                  <h2 className="card-h3 mt-6 text-2xl">
                     Thanks, {submittedData.name} — enquiry received
                   </h2>
                   <p className="mt-3 max-w-[56ch] text-[15.5px] leading-[1.7] text-[var(--ink-secondary)]">
@@ -275,7 +267,7 @@ export function ContactPageSection() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="mt-8 inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-2.5 text-sm font-semibold text-[var(--ink-primary)] transition-colors hover:border-[var(--accent-indigo)]/45 cursor-pointer"
+                      className="btn-secondary mt-8"
                     >
                       Send another enquiry
                     </button>
@@ -285,7 +277,7 @@ export function ContactPageSection() {
                 <form onSubmit={handleSubmit} noValidate className="flex h-full flex-col justify-between space-y-6">
                   <div className="space-y-6">
                     <div>
-                      <h2 className="text-xl font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+                      <h2 className="card-h3">
                         Tell us what you are looking to build or fix
                       </h2>
                       <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
@@ -308,7 +300,7 @@ export function ContactPageSection() {
                               onClick={() => setValues((prev) => ({ ...prev, topic }))}
                               className={`rounded-lg border px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                                 isSelected
-                                  ? 'border-[var(--accent-indigo)] bg-[var(--accent-indigo)] text-white'
+                                  ? 'border-[var(--accent-indigo)] bg-[var(--menu-hover-bg)] text-[var(--menu-selected-ink)]'
                                   : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                               }`}
                             >
@@ -451,10 +443,7 @@ export function ContactPageSection() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <button
-                      type="submit"
-                      className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent-indigo)] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-indigo-ink)] cursor-pointer whitespace-nowrap shrink-0"
-                    >
+                    <button type="submit" className="btn-primary group">
                       <span>Send enquiry</span>
                       <ArrowRight
                         aria-hidden="true"

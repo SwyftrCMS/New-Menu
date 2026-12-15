@@ -4,6 +4,7 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
+import { PricingPageSection } from './components/PricingPageSection';
 import { ServicePageSections } from './components/ServicePageSections';
 import { SERVICE_ITEMS, type RouteId } from './data/navigation';
 import type { ServiceId } from './data/servicePages';
@@ -43,6 +44,9 @@ export default function App() {
     setIsServicesOpen((prev) => (typeof open === 'boolean' ? open : !prev));
   }, []);
 
+  const faqSurface =
+    isServiceRoute(activeRoute) || activeRoute === 'pricing' ? 'canvas' : 'surface';
+
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] transition-colors duration-200">
       <a
@@ -75,10 +79,13 @@ export default function App() {
             onSelectRoute={setActiveRoute}
           />
         )}
+        {activeRoute === 'pricing' && (
+          <PricingPageSection onSelectRoute={setActiveRoute} />
+        )}
         {activeRoute === 'contact' && <ContactPageSection />}
         <FaqSection
           onSelectRoute={setActiveRoute}
-          surface="surface"
+          surface={faqSurface}
         />
       </main>
 

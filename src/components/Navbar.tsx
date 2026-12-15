@@ -350,7 +350,7 @@ export function Navbar({
                       onClick={() => handleDesktopNavClick('pricing')}
                       className="group inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)] cursor-pointer"
                     >
-                      <span>See fixed-quote pricing</span>
+                      <span>View pricing &amp; packages</span>
                       <ArrowRight
                         aria-hidden="true"
                         className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"

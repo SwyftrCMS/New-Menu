@@ -22,53 +22,48 @@ export function HeroSection({
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-[var(--bg-canvas)] py-24 transition-colors duration-200 sm:py-32 lg:py-40"
+      className="relative overflow-hidden bg-[var(--bg-mock)] py-24 transition-colors duration-200 sm:py-32 lg:py-40"
     >
-      {/* Subtle dot backdrop and matching dual radial glows from techstack-sydney-v2 */}
+      {/* Matching dual radial glows & dot matrix from techstack-sydney-v2.pages.dev */}
       <div
         aria-hidden="true"
-        className="hero-dot-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_35%,transparent_100%)]"
+        className="hero-dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_78%_68%_at_50%_20%,#000_30%,transparent_100%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#9333ea]/12 blur-3xl dark:bg-[#9333ea]/20"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-4 right-1/4 h-80 w-80 rounded-full bg-[#3b82f6]/12 blur-3xl dark:bg-[#38bdf8]/15"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse 52% 86% at 0% 48%, var(--hero-glow-left), transparent 100%), radial-gradient(ellipse 52% 86% at 100% 48%, var(--hero-glow-right), transparent 100%)',
+        }}
       />
 
-      <div className="relative mx-auto max-w-[960px] px-6 text-center sm:px-8">
+      <div className="relative mx-auto max-w-[928px] px-6 text-center sm:px-8">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeRoute}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2, ease: EASE_OUT }}
+            transition={{ duration: 0.22, ease: EASE_OUT }}
             className="flex flex-col items-center"
           >
-            <p className="mb-5 text-sm font-medium tracking-wide text-[var(--accent-indigo-ink)]">
-              {preview.eyebrow}
-            </p>
+            <p className="section-eyebrow mb-4">{preview.eyebrow}</p>
 
-            <h1
-              id="hero-heading"
-              className="max-w-3xl text-[clamp(2.35rem,4.6vw,3.85rem)] font-bold leading-[1.08] tracking-[-0.03em] text-balance text-[var(--ink-primary)]"
-            >
+            <h1 id="hero-heading" className="hero-h1 max-w-4xl">
               {preview.headlinePrefix}
               <span className="hero-accent-text">{preview.headlineAccent}</span>
             </h1>
 
-            <p className="mt-6 max-w-[58ch] text-base leading-[1.7] text-[var(--ink-secondary)] sm:text-[1.125rem]">
+            <p className="hero-subline mx-auto mt-6 max-w-[40rem]">
               {preview.subtitle}
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={() => setAuditRequested((prev) => !prev)}
-                className="group inline-flex items-center gap-2 rounded-lg bg-[var(--accent-indigo)] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-indigo-ink)] cursor-pointer whitespace-nowrap shrink-0"
+                className="btn-primary group"
               >
                 {auditRequested ? (
                   <>
@@ -90,7 +85,7 @@ export function HeroSection({
                 type="button"
                 data-services-toggle="true"
                 onClick={onOpenServices}
-                className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3 text-sm font-semibold text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--accent-indigo)]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-indigo-ink)] cursor-pointer whitespace-nowrap shrink-0"
+                className="btn-secondary"
               >
                 {isServicesOpen ? 'Close Services' : 'Explore Services'}
               </button>
@@ -102,7 +97,7 @@ export function HeroSection({
                 animate={{ opacity: 1, y: 0 }}
                 className="mt-5 text-sm text-[var(--ink-secondary)]"
               >
-                Thanks — your free audit request for{' '}
+                Thanks — your request for{' '}
                 <span className="font-semibold text-[var(--ink-primary)]">
                   {preview.eyebrow}
                 </span>{' '}

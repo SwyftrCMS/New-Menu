@@ -91,12 +91,12 @@ export const ROUTE_PREVIEWS: Record<RouteId, RoutePreview> = {
     ctaLabel: 'Get Set Up Online',
   },
   pricing: {
-    eyebrow: 'Transparent Fixed Quotes',
-    headlinePrefix: 'Clear Scope, Fixed Pricing & ',
-    headlineAccent: 'Zero Surprises',
+    eyebrow: 'Pricing & Pre-Packaged Services',
+    headlinePrefix: 'Tailored Solutions Scoped Around ',
+    headlineAccent: 'Your Business',
     subtitle:
-      'Start with a 10-minute chat to align on scope, timeline, and a fixed quote tailored to your goals.',
-    ctaLabel: 'View Quote Options',
+      'Every bespoke build is priced after a meet and greet and discovery session—alongside transparent care plans and pre-packaged starting options.',
+    ctaLabel: 'Book a Meet & Greet',
   },
   contact: {
     eyebrow: 'Sydney & Australia-Wide',
